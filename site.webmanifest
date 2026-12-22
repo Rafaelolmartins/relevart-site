@@ -1,0 +1,18 @@
+{
+  "name": "Relevart",
+  "short_name": "Relevart",
+  "description": "Decoração, setup e presentes em 3D",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3EF",
+  "theme_color": "#141416",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
