@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/rodada-1", "destination": "/rodada-1/index.html" },
+    { "source": "/rodada-1/", "destination": "/rodada-1/index.html" }
+  ]
+}

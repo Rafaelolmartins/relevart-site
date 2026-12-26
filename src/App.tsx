@@ -179,10 +179,10 @@ export default function App() {
             <p className="mt-1 text-sm text-muted">@relevartstudio · Design em relevo.</p>
           </div>
           <a
-            href="#catalogo"
+            href="/"
             className="rounded-full border border-line px-3 py-2 text-sm font-medium text-ink"
           >
-            Catálogo
+            Rodada 2
           </a>
         </div>
       </header>
