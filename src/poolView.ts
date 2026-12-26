@@ -60,3 +60,44 @@ export function fontesPool(): string[] {
     a.localeCompare(b, "pt-BR"),
   );
 }
+
+export const SELECAO_ANTERIOR = [
+  "P01",
+  "P10",
+  "P18",
+  "P23",
+  "P25",
+  "P30",
+  "P35",
+  "P37",
+  "P38",
+  "P39",
+  "P65",
+  "P67",
+] as const;
+
+/** P37 (~5,0 h) entra no lugar de P35 (~4,9 h): o motivo fala em acima de 5 h. */
+export const SUGESTAO_TROCA = new Set(["P37", "P38"]);
+
+export const MOTIVO_TROCA = "mesma linha decorativa e acima de 5 h na A1 Mini";
+
+export const OPCOES_ENTRADA = ["P06", "P07", "P68", "P08", "P69", "P12", "P20", "P19", "P21", "P22"] as const;
+
+export const OPCOES_CARAS = [
+  "P49",
+  "P45",
+  "P42",
+  "P40",
+  "P36",
+  "P04",
+  "P34",
+  "P03",
+  "P32",
+  "P28",
+  "P66",
+  "P02",
+] as const;
+
+export function itemPorId(id: string): PoolItem | undefined {
+  return POOL.find((item) => item.pool_id === id);
+}

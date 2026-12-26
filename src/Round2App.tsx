@@ -5,6 +5,12 @@ import {
   categoriasPool,
   familiaMaquina,
   fontesPool,
+  MOTIVO_TROCA,
+  OPCOES_CARAS,
+  OPCOES_ENTRADA,
+  SELECAO_ANTERIOR,
+  SUGESTAO_TROCA,
+  itemPorId,
   motivosFalha,
   passouTodos,
   pesoEstimado,
@@ -154,7 +160,81 @@ export default function Round2App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-40 pt-6">
-        <section className="rounded-2xl border border-line bg-card p-4 sm:p-6">
+        <details open className="rounded-2xl border border-line bg-card p-4 sm:p-6">
+          <summary className="cursor-pointer font-display text-xl font-semibold">Recomendações de troca</summary>
+          <p className="mt-3 text-sm leading-relaxed text-muted">
+            11 dos 12 são Deltaprints com a mesma estética, 10 rodam na A1 Mini e quase nada é multicolor de verdade. A
+            sugestão é manter 8 e trocar 3 ou 4.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSelecionados([...SELECAO_ANTERIOR])}
+            className="mt-4 min-h-12 w-full rounded-full bg-ink px-4 text-sm font-semibold text-white"
+          >
+            Começar com os 12 anteriores
+          </button>
+
+          <h3 className="mt-5 font-display text-base font-semibold">Seus 12 da seleção anterior</h3>
+          <div className="mt-3 grid grid-cols-1 gap-3">
+            {SELECAO_ANTERIOR.map((id) => {
+              const item = itemPorId(id);
+              if (!item) return null;
+              const trocar = SUGESTAO_TROCA.has(id);
+              return (
+                <CompactCard
+                  key={id}
+                  item={item}
+                  ativo={selecionados.includes(id)}
+                  badge={trocar ? "Sugestão: trocar" : "Manter"}
+                  motivo={trocar ? MOTIVO_TROCA : ""}
+                  onToggle={() => toggle(id)}
+                  onOpen={() => setLightbox(item)}
+                />
+              );
+            })}
+          </div>
+
+          <h3 className="mt-6 font-display text-base font-semibold">Opções de entrada (mínimo no ML de R$ 31 a R$ 45)</h3>
+          <div className="mt-3 grid grid-cols-1 gap-3">
+            {OPCOES_ENTRADA.map((id) => {
+              const item = itemPorId(id);
+              if (!item) return null;
+              return (
+                <CompactCard
+                  key={id}
+                  item={item}
+                  ativo={selecionados.includes(id)}
+                  onToggle={() => toggle(id)}
+                  onOpen={() => setLightbox(item)}
+                />
+              );
+            })}
+          </div>
+
+          <h3 className="mt-6 font-display text-base font-semibold">Opções mais caras (mínimo no ML de R$ 56 a R$ 71)</h3>
+          <div className="mt-3 grid grid-cols-1 gap-3">
+            {OPCOES_CARAS.map((id) => {
+              const item = itemPorId(id);
+              if (!item) return null;
+              return (
+                <CompactCard
+                  key={id}
+                  item={item}
+                  ativo={selecionados.includes(id)}
+                  onToggle={() => toggle(id)}
+                  onOpen={() => setLightbox(item)}
+                />
+              );
+            })}
+          </div>
+
+          <p className="mt-4 text-sm leading-relaxed text-muted">
+            Nenhum dos 38 que passam tem mínimo no Mercado Livre de R$ 90 ou mais. Um item multicolor caro para a U1
+            depende de pesquisar modelos novos.
+          </p>
+        </details>
+
+        <section className="mt-4 rounded-2xl border border-line bg-card p-4 sm:p-6">
           <p className="text-sm font-medium text-accent">Rodada 2</p>
           <h1 className="mt-1 font-display text-[1.65rem] font-semibold leading-tight tracking-tight sm:text-3xl">
             Escolha 12 pilotos
@@ -508,6 +588,57 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       <span className="mb-1 block text-xs font-medium text-muted">{label}</span>
       {children}
     </label>
+  );
+}
+
+function CompactCard({
+  item,
+  ativo,
+  badge,
+  motivo,
+  onToggle,
+  onOpen,
+}: {
+  item: PoolItem;
+  ativo: boolean;
+  badge?: string;
+  motivo?: string;
+  onToggle: () => void;
+  onOpen: () => void;
+}) {
+  const tempo = texto(item.tempo_ref);
+  const ml = precoBrl(item.preco_min_ml_brl);
+  return (
+    <article className={`rounded-2xl border bg-page p-3 ${ativo ? "border-accent" : "border-line"}`}>
+      <div className="flex gap-3">
+        <Round2Thumb item={item} size="table" onOpen={onOpen} />
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-muted">{item.pool_id}</p>
+          <h4 className="mt-0.5 font-display text-sm font-semibold leading-snug">{item.nome}</h4>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {badge ? (
+              <span
+                className={`rounded-full px-2 py-1 text-xs font-medium ${
+                  badge === "Manter" ? "bg-card text-ink" : "bg-card text-accent"
+                }`}
+              >
+                {badge}
+              </span>
+            ) : null}
+            {pesoEstimado(item) ? (
+              <span className="rounded-full bg-card px-2 py-1 text-xs font-medium text-accent">peso estimado</span>
+            ) : null}
+          </div>
+          {motivo ? <p className="mt-2 text-sm leading-relaxed text-muted">{motivo}</p> : null}
+          <Linha label="Máquina indicada" value={texto(item.maquina_indicada)} />
+          <Linha label="Tempo" value={tempo} />
+          <Linha label="Mínimo Mercado Livre" value={ml} />
+        </div>
+      </div>
+      <div className="mt-3">
+        <SelectButton ativo={ativo} onClick={onToggle} />
+      </div>
+    </article>
   );
 }
 
