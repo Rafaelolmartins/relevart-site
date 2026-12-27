@@ -55,8 +55,18 @@ function Linha({ label, value }: { label: string; value: string }) {
   );
 }
 
+function produtoPedidoNaUrl(): string | null {
+  if (typeof window === "undefined") return null;
+  const id = new URLSearchParams(window.location.search).get("produto")?.toUpperCase();
+  return id && POOL.some((item) => item.pool_id === id) ? id : null;
+}
+
 export default function Round2App() {
-  const [somenteAprovados, setSomenteAprovados] = useState(true);
+  const [somenteAprovados, setSomenteAprovados] = useState(() => {
+    const id = produtoPedidoNaUrl();
+    const item = id ? POOL.find((entry) => entry.pool_id === id) : undefined;
+    return !(item && !passouTodos(item));
+  });
   const [categoria, setCategoria] = useState("Todas");
   const [fonte, setFonte] = useState("Todas");
   const [maquina, setMaquina] = useState("Todas");
@@ -104,6 +114,14 @@ export default function Round2App() {
       return true;
     });
   }, [somenteAprovados, categoria, fonte, maquina, busca]);
+
+  useEffect(() => {
+    const id = produtoPedidoNaUrl();
+    if (!id) return;
+    const node = document.getElementById(id);
+    if (!node) return;
+    node.scrollIntoView({ block: "start" });
+  }, [somenteAprovados, vista, visiveis]);
 
   const itensSelecionados = useMemo(
     () => selecionados.map((id) => POOL.find((item) => item.pool_id === id)).filter((item): item is PoolItem => Boolean(item)),
@@ -163,9 +181,14 @@ export default function Round2App() {
             <p className="font-display text-2xl font-semibold tracking-tight">Relevart</p>
             <p className="mt-1 text-sm text-muted">@relevartstudio · Design em relevo.</p>
           </div>
-          <a href="/rodada-1" className="rounded-full border border-line px-3 py-2 text-sm font-medium text-ink">
-            Rodada 1
-          </a>
+          <div className="flex flex-wrap justify-end gap-2">
+            <a href="/plano-2027" className="rounded-full border border-line px-3 py-2 text-sm font-medium text-ink">
+              Plano 2027
+            </a>
+            <a href="/rodada-1" className="rounded-full border border-line px-3 py-2 text-sm font-medium text-ink">
+              Rodada 1
+            </a>
+          </div>
         </div>
       </header>
 
@@ -466,7 +489,7 @@ export default function Round2App() {
                   {visiveis.map((item) => {
                     const ativo = selecionados.includes(item.pool_id);
                     return (
-                      <tr key={item.pool_id} className="border-t border-line align-top max-md:flex max-md:flex-wrap max-md:gap-3 max-md:p-3">
+                      <tr id={item.pool_id} key={item.pool_id} className="scroll-mt-4 border-t border-line align-top max-md:flex max-md:flex-wrap max-md:gap-3 max-md:p-3">
                         <td className="px-3 py-3 max-md:p-0">
                           <Round2Thumb item={item} size="table" onOpen={() => setLightbox(item)} />
                         </td>
@@ -614,7 +637,7 @@ function ProductCard({
   onOpen: () => void;
 }) {
   return (
-    <article className={`overflow-hidden rounded-2xl border bg-card ${ativo ? "border-accent" : "border-line"}`}>
+    <article id={item.pool_id} className={`scroll-mt-4 overflow-hidden rounded-2xl border bg-card ${ativo ? "border-accent" : "border-line"}`}>
       <div className="p-3 pb-0">
         <Round2Thumb item={item} size="card" onOpen={onOpen} />
       </div>

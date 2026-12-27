@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         rodada1: resolve(import.meta.dirname, 'rodada-1/index.html'),
+        plano2027: resolve(import.meta.dirname, 'plano-2027/index.html'),
       },
     },
   },
