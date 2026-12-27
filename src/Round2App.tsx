@@ -8,7 +8,6 @@ import {
   ADICIONADOS_RAFAEL,
   ESCOLHA_GABI,
   MOTIVO_TROCA,
-  NUMEROS_EM_VALIDACAO,
   OFERTA_P07_UNIDADE,
   OPCOES_CARAS,
   OPCOES_ENTRADA,
@@ -293,7 +292,7 @@ export default function Round2App() {
             </p>
             <p>Cada SKU escolhido será baixado e fatiado de novo antes de imprimir.</p>
             <p>
-              O peso dos 3 itens Tagify3D (P67, P68 e P69) e do Vegvisir em escala é estimado. Ainda não foi fatiado.
+              O peso dos itens Tagify3D P67 e P69 e do Vegvisir em escala é estimado. Ainda não foi fatiado.
               Esses cards estão marcados como peso estimado.
             </p>
             <p>
@@ -571,11 +570,6 @@ function CardFacts({ item }: { item: PoolItem }) {
         {pesoEstimado(item) ? (
           <span className="rounded-full bg-page px-2 py-1 text-xs font-medium text-accent">peso estimado</span>
         ) : null}
-        {NUMEROS_EM_VALIDACAO.has(item.pool_id) ? (
-          <span className="rounded-full bg-page px-2 py-1 text-xs font-medium text-accent">
-            números em validação (estimativa)
-          </span>
-        ) : null}
         {falhou ? (
           <span className="rounded-full bg-page px-2 py-1 text-xs font-medium text-muted">não passa</span>
         ) : null}
@@ -594,7 +588,6 @@ function CardFacts({ item }: { item: PoolItem }) {
         </>
       )}
       {item.pool_id === "P07" ? <OfertaLinhas oferta={OFERTA_P07_UNIDADE} /> : null}
-      {item.pool_id === "P24" ? <Linha label="Custo" value="R$ 13,19" /> : null}
       <Linha label="Concorrentes" value={texto(item.preco_concorrentes_br)} />
       <Linha label="Vendabilidade" value={texto(item.vendabilidade)} />
       {falhou && motivosFalha(item) ? <Linha label="Por que não passa" value={motivosFalha(item)} /> : null}
@@ -694,11 +687,6 @@ function CompactCard({
             {pesoEstimado(item) ? (
               <span className="rounded-full bg-card px-2 py-1 text-xs font-medium text-accent">peso estimado</span>
             ) : null}
-            {NUMEROS_EM_VALIDACAO.has(item.pool_id) ? (
-              <span className="rounded-full bg-card px-2 py-1 text-xs font-medium text-accent">
-                números em validação (estimativa)
-              </span>
-            ) : null}
           </div>
           {motivo ? <p className="mt-2 text-sm leading-relaxed text-muted">{motivo}</p> : null}
           <Linha label="Máquina indicada" value={texto(item.maquina_indicada)} />
@@ -711,14 +699,6 @@ function CompactCard({
             </>
           )}
           {item.pool_id === "P07" ? <OfertaLinhas oferta={OFERTA_P07_UNIDADE} /> : null}
-          {item.pool_id === "P24" ? (
-            <>
-              <Linha label="Peso" value="~99 g" />
-              <Linha label="Custo" value="R$ 13,19" />
-              <Linha label="Mínimo Shopee" value="R$ 52,80" />
-              <Linha label="Concorrentes" value="R$ 39,90 – R$ 69,90" />
-            </>
-          ) : null}
         </div>
       </div>
       <div className="mt-3">
@@ -734,8 +714,11 @@ function OfertaLinhas({ oferta, principal = false }: { oferta: OfertaFatiada; pr
       <p className="text-sm font-medium text-ink">
         {principal && oferta.rotulo === "Kit de 4" ? `Oferta principal: ${oferta.rotulo}` : oferta.rotulo}
       </p>
+      <Linha label="Tamanho" value={oferta.tamanho ?? ""} />
       <Linha label="Tempo" value={oferta.tempo} />
       <Linha label="Peso" value={oferta.peso} />
+      <Linha label="Cores" value={oferta.cores ?? ""} />
+      {oferta.nota ? <p className="mt-1 text-sm leading-relaxed text-muted">{oferta.nota}</p> : null}
       <Linha label="Custo" value={oferta.custo} />
       <Linha label="Mínimo Shopee" value={oferta.shopee} />
       <Linha label="Mínimo Mercado Livre" value={oferta.ml} />

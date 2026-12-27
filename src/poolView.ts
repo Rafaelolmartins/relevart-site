@@ -13,7 +13,7 @@ export const CRITERIOS_RODADA_2 = [
   "Diversidade de categorias.",
 ] as const;
 
-const PESO_ESTIMADO = new Set(["P20", "P67", "P68", "P69"]);
+const PESO_ESTIMADO = new Set(["P20", "P67", "P69"]);
 
 export function passouTodos(item: PoolItem): boolean {
   const flag = item.passa_todos_criterios_v2 || item.passa_todos_criterios;
@@ -122,8 +122,6 @@ export const SELECAO_FINAL_TESTE = [
 
 export const ESCOLHA_GABI = new Set(SELECAO_FINAL_TESTE.slice(0, 12));
 export const ADICIONADOS_RAFAEL = new Set(["P68", "P24", "P04"]);
-export const NUMEROS_EM_VALIDACAO = new Set(["P24", "P68"]);
-
 export type OfertaFatiada = {
   rotulo: string;
   tempo: string;
@@ -132,6 +130,9 @@ export type OfertaFatiada = {
   shopee: string;
   ml: string;
   sugerido: string;
+  tamanho?: string;
+  cores?: string;
+  nota?: string;
 };
 
 export const OFERTA_P07_KIT: OfertaFatiada = {
@@ -164,8 +165,46 @@ export const OFERTA_P03: OfertaFatiada = {
   sugerido: "R$ 64,90",
 };
 
+export const OFERTA_P24: OfertaFatiada = {
+  rotulo: "Fatiado na A1 Mini",
+  tamanho: "145,6 × 143,6 × 121,4 mm (escala 100%)",
+  tempo: "3h12m02s",
+  peso: "88,68 g",
+  cores: "1 cor",
+  custo: "R$ 11,94",
+  shopee: "R$ 49,10",
+  ml: "R$ 45,60",
+  sugerido: "R$ 49,90",
+};
+
+export const OFERTA_P68: OfertaFatiada = {
+  rotulo: "Fatiado na A1 Mini",
+  tempo: "21m41s",
+  peso: "9,03 g (7,54 g de base + 1,49 g de texto)",
+  cores: "2 cores com troca por camada, 1 kit por placa",
+  custo: "R$ 2,30",
+  shopee: "R$ 31,10",
+  ml: "R$ 31,00",
+  sugerido: "R$ 39,90",
+  nota: "Com nomes longos: 11,92 g e 28m29s.",
+};
+
+export const OFERTA_P04: OfertaFatiada = {
+  rotulo: "Fatiado na A1 Mini",
+  tamanho: "109,9 × 109,9 × 126 mm",
+  tempo: "5h03m49s",
+  peso: "126,45 g",
+  custo: "R$ 16,57",
+  shopee: "R$ 62,90",
+  ml: "R$ 59,90",
+  sugerido: "R$ 64,90",
+};
+
 export function ofertaPrincipal(id: string): OfertaFatiada | null {
   if (id === "P07") return OFERTA_P07_KIT;
   if (id === "P03") return OFERTA_P03;
+  if (id === "P24") return OFERTA_P24;
+  if (id === "P68") return OFERTA_P68;
+  if (id === "P04") return OFERTA_P04;
   return null;
 }
