@@ -101,3 +101,71 @@ export const OPCOES_CARAS = [
 export function itemPorId(id: string): PoolItem | undefined {
   return POOL.find((item) => item.pool_id === id);
 }
+
+export const SELECAO_FINAL_TESTE = [
+  "P01",
+  "P10",
+  "P18",
+  "P23",
+  "P25",
+  "P30",
+  "P35",
+  "P39",
+  "P65",
+  "P67",
+  "P07",
+  "P03",
+  "P68",
+  "P24",
+  "P04",
+] as const;
+
+export const ESCOLHA_GABI = new Set(SELECAO_FINAL_TESTE.slice(0, 12));
+export const ADICIONADOS_RAFAEL = new Set(["P68", "P24", "P04"]);
+export const NUMEROS_EM_VALIDACAO = new Set(["P24", "P68"]);
+
+export type OfertaFatiada = {
+  rotulo: string;
+  tempo: string;
+  peso: string;
+  custo: string;
+  shopee: string;
+  ml: string;
+  sugerido: string;
+};
+
+export const OFERTA_P07_KIT: OfertaFatiada = {
+  rotulo: "Kit de 4",
+  tempo: "3h09m37s",
+  peso: "72,42 g",
+  custo: "R$ 10,03",
+  shopee: "R$ 43,40",
+  ml: "R$ 41,00",
+  sugerido: "R$ 44,90",
+};
+
+export const OFERTA_P07_UNIDADE: OfertaFatiada = {
+  rotulo: "1 unidade",
+  tempo: "47m49s",
+  peso: "18,17 g",
+  custo: "R$ 3,42",
+  shopee: "R$ 32,60",
+  ml: "R$ 32,40",
+  sugerido: "R$ 39,90",
+};
+
+export const OFERTA_P03: OfertaFatiada = {
+  rotulo: "Fatiado na A1 Mini",
+  tempo: "4h58m57s",
+  peso: "120,36 g (75,33 g do suporte de celular e 45,12 g do de relógio)",
+  custo: "R$ 15,85",
+  shopee: "R$ 60,80",
+  ml: "R$ 58,10",
+  sugerido: "R$ 64,90",
+};
+
+export function ofertaPrincipal(id: string): OfertaFatiada | null {
+  if (id === "P07") return OFERTA_P07_KIT;
+  if (id === "P03") return OFERTA_P03;
+  return null;
+}

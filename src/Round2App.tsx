@@ -5,17 +5,24 @@ import {
   categoriasPool,
   familiaMaquina,
   fontesPool,
+  ADICIONADOS_RAFAEL,
+  ESCOLHA_GABI,
   MOTIVO_TROCA,
+  NUMEROS_EM_VALIDACAO,
+  OFERTA_P07_UNIDADE,
   OPCOES_CARAS,
   OPCOES_ENTRADA,
   SELECAO_ANTERIOR,
+  SELECAO_FINAL_TESTE,
   SUGESTAO_TROCA,
   itemPorId,
   motivosFalha,
+  ofertaPrincipal,
   passouTodos,
   pesoEstimado,
   precoBrl,
   texto,
+  type OfertaFatiada,
 } from "./poolView";
 import { Round2Thumb } from "./Round2Thumb";
 import {
@@ -104,12 +111,16 @@ export default function Round2App() {
     [selecionados],
   );
 
-  const listaCompleta = itensSelecionados.length === 12;
+  const listaCompleta = itensSelecionados.length === 12 || itensSelecionados.length === 15;
 
   const resumo = useMemo(() => {
     if (!listaCompleta) return "";
+    const titulo =
+      itensSelecionados.length === 15
+        ? "Relevart — seleção final do teste (15 produtos)"
+        : "Relevart — seleção dos 12 pilotos (rodada 2)";
     const linhas = [
-      "Relevart — seleção dos 12 pilotos (rodada 2)",
+      titulo,
       "",
       ...itensSelecionados.map(
         (item, idx) =>
@@ -124,8 +135,8 @@ export default function Round2App() {
   const toggle = (id: string) => {
     setSelecionados((atual) => {
       if (atual.includes(id)) return atual.filter((item) => item !== id);
-      if (atual.length >= 12) {
-        setToast("A lista já tem 12. Tire um para trocar.");
+      if (atual.length >= 15) {
+        setToast("A lista já tem 15. Tire um para trocar.");
         return atual;
       }
       return [...atual, id];
@@ -134,7 +145,7 @@ export default function Round2App() {
 
   const copiarResumo = async () => {
     if (!resumo) {
-      setToast("Selecione exatamente 12 para copiar.");
+      setToast("Selecione 12 ou os 15 do teste para copiar.");
       return;
     }
     try {
@@ -160,7 +171,35 @@ export default function Round2App() {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-40 pt-6">
-        <details open className="rounded-2xl border border-line bg-card p-4 sm:p-6">
+        <section className="rounded-2xl border border-line bg-card p-4 sm:p-6">
+          <h2 className="font-display text-xl font-semibold">Seleção final do teste (15 produtos)</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            Os 12 escolhidos pela Gabi e os 3 adicionados pelo Rafael.
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-3">
+            {SELECAO_FINAL_TESTE.map((id) => {
+              const item = itemPorId(id);
+              if (!item) return null;
+              const badge = ESCOLHA_GABI.has(id)
+                ? "escolha da Gabi"
+                : ADICIONADOS_RAFAEL.has(id)
+                  ? "adicionados pelo Rafael"
+                  : "";
+              return (
+                <CompactCard
+                  key={id}
+                  item={item}
+                  ativo={selecionados.includes(id)}
+                  badge={badge}
+                  onToggle={() => toggle(id)}
+                  onOpen={() => setLightbox(item)}
+                />
+              );
+            })}
+          </div>
+        </section>
+
+        <details open className="mt-4 rounded-2xl border border-line bg-card p-4 sm:p-6">
           <summary className="cursor-pointer font-display text-xl font-semibold">Recomendações de troca</summary>
           <p className="mt-3 text-sm leading-relaxed text-muted">
             11 dos 12 são Deltaprints com a mesma estética, 10 rodam na A1 Mini e quase nada é multicolor de verdade. A
@@ -370,7 +409,11 @@ export default function Round2App() {
           </div>
 
           <div className="mt-4 rounded-2xl border border-line bg-card p-4">
-            <p className="text-sm font-semibold">Selecionados: {selecionados.length} / 12</p>
+            <p className="text-sm font-semibold">
+              {selecionados.length > 12
+                ? `Selecionados: ${selecionados.length}`
+                : `Selecionados: ${selecionados.length} / 12`}
+            </p>
             {itensSelecionados.length === 0 ? (
               <p className="mt-2 text-sm text-muted">Nenhum produto selecionado. Toque em Selecionar.</p>
             ) : (
@@ -387,7 +430,11 @@ export default function Round2App() {
                     className="mt-3 w-full rounded-xl border border-line bg-page p-3 font-mono text-xs leading-relaxed"
                   />
                 ) : (
-                  <p className="mt-2 text-sm text-muted">Faltam {12 - selecionados.length} para copiar a lista.</p>
+                  <p className="mt-2 text-sm text-muted">
+                    {selecionados.length < 12
+                      ? `Faltam ${12 - selecionados.length} para copiar a lista de 12.`
+                      : "A cópia fica disponível com 12 ou com os 15 do teste."}
+                  </p>
                 )}
               </>
             )}
@@ -446,13 +493,17 @@ export default function Round2App() {
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-col gap-2">
-          <p className="text-sm font-semibold">{selecionados.length} / 12 selecionados</p>
+          <p className="text-sm font-semibold">
+            {selecionados.length > 12
+              ? `${selecionados.length} selecionados`
+              : `${selecionados.length} / 12 selecionados`}
+          </p>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => {
                 if (!resumo) {
-                  setToast("Selecione exatamente 12 para enviar.");
+                  setToast("Selecione 12 ou os 15 do teste para enviar.");
                   return;
                 }
                 window.open("https://wa.me/?text=" + encodeURIComponent(resumo), "_blank", "noopener,noreferrer");
@@ -509,6 +560,7 @@ export default function Round2App() {
 
 function CardFacts({ item }: { item: PoolItem }) {
   const falhou = !passouTodos(item);
+  const oferta = ofertaPrincipal(item.pool_id);
   const peso = texto(item.peso_calculo_g);
   const tempo = texto(item.tempo_ref);
   const pesoTempo = [peso ? peso + " g" : "", tempo].filter(Boolean).join(" · ");
@@ -519,6 +571,11 @@ function CardFacts({ item }: { item: PoolItem }) {
         {pesoEstimado(item) ? (
           <span className="rounded-full bg-page px-2 py-1 text-xs font-medium text-accent">peso estimado</span>
         ) : null}
+        {NUMEROS_EM_VALIDACAO.has(item.pool_id) ? (
+          <span className="rounded-full bg-page px-2 py-1 text-xs font-medium text-accent">
+            números em validação (estimativa)
+          </span>
+        ) : null}
         {falhou ? (
           <span className="rounded-full bg-page px-2 py-1 text-xs font-medium text-muted">não passa</span>
         ) : null}
@@ -527,9 +584,17 @@ function CardFacts({ item }: { item: PoolItem }) {
       <Linha label="Fonte" value={[texto(item.fonte), texto(item.licenca)].filter(Boolean).join(" · ")} />
       <Linha label="Máquina indicada" value={texto(item.maquina_indicada)} />
       <Linha label="Impressora e encaixe" value={impressoraFit} />
-      <Linha label="Peso e tempo" value={pesoTempo} />
-      <Linha label="Mínimo Mercado Livre" value={precoBrl(item.preco_min_ml_brl)} />
-      <Linha label="Mínimo Shopee" value={precoBrl(item.preco_min_shopee_brl)} />
+      {oferta ? (
+        <OfertaLinhas oferta={oferta} principal />
+      ) : (
+        <>
+          <Linha label="Peso e tempo" value={pesoTempo} />
+          <Linha label="Mínimo Mercado Livre" value={precoBrl(item.preco_min_ml_brl)} />
+          <Linha label="Mínimo Shopee" value={precoBrl(item.preco_min_shopee_brl)} />
+        </>
+      )}
+      {item.pool_id === "P07" ? <OfertaLinhas oferta={OFERTA_P07_UNIDADE} /> : null}
+      {item.pool_id === "P24" ? <Linha label="Custo" value="R$ 13,19" /> : null}
       <Linha label="Concorrentes" value={texto(item.preco_concorrentes_br)} />
       <Linha label="Vendabilidade" value={texto(item.vendabilidade)} />
       {falhou && motivosFalha(item) ? <Linha label="Por que não passa" value={motivosFalha(item)} /> : null}
@@ -606,6 +671,7 @@ function CompactCard({
   onToggle: () => void;
   onOpen: () => void;
 }) {
+  const oferta = ofertaPrincipal(item.pool_id);
   const tempo = texto(item.tempo_ref);
   const ml = precoBrl(item.preco_min_ml_brl);
   return (
@@ -628,17 +694,53 @@ function CompactCard({
             {pesoEstimado(item) ? (
               <span className="rounded-full bg-card px-2 py-1 text-xs font-medium text-accent">peso estimado</span>
             ) : null}
+            {NUMEROS_EM_VALIDACAO.has(item.pool_id) ? (
+              <span className="rounded-full bg-card px-2 py-1 text-xs font-medium text-accent">
+                números em validação (estimativa)
+              </span>
+            ) : null}
           </div>
           {motivo ? <p className="mt-2 text-sm leading-relaxed text-muted">{motivo}</p> : null}
           <Linha label="Máquina indicada" value={texto(item.maquina_indicada)} />
-          <Linha label="Tempo" value={tempo} />
-          <Linha label="Mínimo Mercado Livre" value={ml} />
+          {oferta ? (
+            <OfertaLinhas oferta={oferta} principal />
+          ) : (
+            <>
+              <Linha label="Tempo" value={tempo} />
+              <Linha label="Mínimo Mercado Livre" value={ml} />
+            </>
+          )}
+          {item.pool_id === "P07" ? <OfertaLinhas oferta={OFERTA_P07_UNIDADE} /> : null}
+          {item.pool_id === "P24" ? (
+            <>
+              <Linha label="Peso" value="~99 g" />
+              <Linha label="Custo" value="R$ 13,19" />
+              <Linha label="Mínimo Shopee" value="R$ 52,80" />
+              <Linha label="Concorrentes" value="R$ 39,90 – R$ 69,90" />
+            </>
+          ) : null}
         </div>
       </div>
       <div className="mt-3">
         <SelectButton ativo={ativo} onClick={onToggle} />
       </div>
     </article>
+  );
+}
+
+function OfertaLinhas({ oferta, principal = false }: { oferta: OfertaFatiada; principal?: boolean }) {
+  return (
+    <div className="mt-2">
+      <p className="text-sm font-medium text-ink">
+        {principal && oferta.rotulo === "Kit de 4" ? `Oferta principal: ${oferta.rotulo}` : oferta.rotulo}
+      </p>
+      <Linha label="Tempo" value={oferta.tempo} />
+      <Linha label="Peso" value={oferta.peso} />
+      <Linha label="Custo" value={oferta.custo} />
+      <Linha label="Mínimo Shopee" value={oferta.shopee} />
+      <Linha label="Mínimo Mercado Livre" value={oferta.ml} />
+      <Linha label="Sugerido" value={oferta.sugerido} />
+    </div>
   );
 }
 
