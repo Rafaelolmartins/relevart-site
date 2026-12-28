@@ -19,6 +19,7 @@ import {
   REGRAS_PLANO,
   RESUMO_8_SEMANAS,
   SEMANAS,
+  TESTE_RELIGIOSO,
   TOTAL_DIAS,
   URGENTE,
   type LinhaTempo,
@@ -74,21 +75,32 @@ function Barra({ linha }: { linha: LinhaTempo }) {
   const vendaFim = linha.fim ?? linha.data;
   return (
     <div className="border-t border-line py-3">
-      <p className="text-sm font-medium text-ink">{linha.nome}</p>
+      <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-ink">
+        <span>{linha.nome}</span>
+        {linha.etiqueta ? (
+          <span className="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-accent">
+            {linha.etiqueta}
+          </span>
+        ) : null}
+      </p>
       <div className="relative mt-2 h-8 rounded-md bg-page">
         <span
           className="absolute top-1 h-1.5 rounded-sm bg-accent"
           style={{ left: `${pct(linha.prod)}%`, width: `${Math.max(1, pct(linha.est) - pct(linha.prod))}%` }}
         />
-        <span
-          className="absolute top-3.5 h-1.5 rounded-sm bg-ink"
-          style={{ left: `${pct(linha.a3)}%`, width: `${Math.max(1, pct(linha.a2) - pct(linha.a3))}%` }}
-        />
-        <span
-          className="absolute top-6 h-1.5 rounded-sm bg-muted"
-          style={{ left: `${pct(vendaIni)}%`, width: `${Math.max(1, pct(vendaFim) - pct(vendaIni))}%` }}
-        />
-        <span className="absolute top-0 h-3 w-px bg-ink" style={{ left: `${pct(linha.est)}%` }} />
+        {linha.soProducao ? null : (
+          <>
+            <span
+              className="absolute top-3.5 h-1.5 rounded-sm bg-ink"
+              style={{ left: `${pct(linha.a3)}%`, width: `${Math.max(1, pct(linha.a2) - pct(linha.a3))}%` }}
+            />
+            <span
+              className="absolute top-6 h-1.5 rounded-sm bg-muted"
+              style={{ left: `${pct(vendaIni)}%`, width: `${Math.max(1, pct(vendaFim) - pct(vendaIni))}%` }}
+            />
+            <span className="absolute top-0 h-3 w-px bg-ink" style={{ left: `${pct(linha.est)}%` }} />
+          </>
+        )}
         <span
           className="absolute top-5 h-2 w-2 -translate-x-1/2 rounded-full bg-ink"
           style={{ left: `${pct(linha.data)}%` }}
@@ -221,7 +233,7 @@ export default function Plano2027App() {
               aria-hidden="true"
             />
             {LINHAS_TEMPO.map((linha) => (
-              <Barra key={linha.nome} linha={linha} />
+              <Barra key={`${linha.nome}-${linha.etiqueta ?? "plano"}`} linha={linha} />
             ))}
           </div>
         </Secao>
@@ -229,8 +241,15 @@ export default function Plano2027App() {
         <Secao title="Datas, uma a uma">
           <p className="text-sm">Datas de 2027 conferidas nas fontes listadas no fim da página.</p>
           {DATAS.map((item) => (
-            <article key={item.data} className="rounded-xl border border-line bg-page p-3">
-              <h3 className="font-display text-base font-semibold text-ink">{item.data}</h3>
+            <article key={`${item.data}-${item.etiqueta ?? "plano"}`} className="rounded-xl border border-line bg-page p-3">
+              <h3 className="flex flex-wrap items-center gap-2 font-display text-base font-semibold text-ink">
+                <span>{item.data}</span>
+                {item.etiqueta ? (
+                  <span className="whitespace-nowrap rounded-full border border-line px-2 py-0.5 text-[11px] font-medium text-accent">
+                    {item.etiqueta}
+                  </span>
+                ) : null}
+              </h3>
               <p className="mt-1 text-sm">
                 <span className="font-medium text-ink">Quando: </span>
                 {item.quando}
@@ -368,6 +387,28 @@ export default function Plano2027App() {
           </p>
         </Secao>
 
+        <Secao title="Teste do nicho religioso">
+          <p className="font-medium text-ink">{TESTE_RELIGIOSO.aviso}</p>
+          <p>{TESTE_RELIGIOSO.estimativa}</p>
+          <p>
+            <Texto>{TESTE_RELIGIOSO.decisao}</Texto>
+          </p>
+          <p className="font-medium text-ink">3 SKUs de teste, lucro/hora estimado na Shopee:</p>
+          <ol className="list-decimal space-y-2 pl-5">
+            {TESTE_RELIGIOSO.skus.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          <p>{TESTE_RELIGIOSO.fora}</p>
+          <p>{TESTE_RELIGIOSO.janelas}</p>
+          <p className="font-medium text-ink">Condições:</p>
+          <ul className="list-disc space-y-2 pl-5">
+            {TESTE_RELIGIOSO.condicoes.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Secao>
+
         <Secao title="O que a Gabi precisa aprovar">
           <ol className="list-decimal space-y-2 pl-5">
             <li>Divisão 70/30 e 50/50 por horas de máquina.</li>
@@ -376,6 +417,7 @@ export default function Plano2027App() {
               <Texto>{"Catálogo fixo inicial P68, P07, P67."}</Texto>
             </li>
             <li>Prioridades das próximas 8 semanas: kit volta às aulas e Páscoa.</li>
+            <li>Teste do nicho religioso, só como teste e fora do catálogo fixo. Mudança aguardando aprovação da Gabi.</li>
           </ol>
         </Secao>
       </main>

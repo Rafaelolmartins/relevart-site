@@ -94,6 +94,8 @@ export type LinhaTempo = {
   est: number;
   data: number;
   fim?: number;
+  etiqueta?: string;
+  soProducao?: boolean;
 };
 
 export const LINHAS_TEMPO: LinhaTempo[] = [
@@ -102,6 +104,16 @@ export const LINHAS_TEMPO: LinhaTempo[] = [
   { nome: "Dia da Mulher (08/03)", a3: 7, a2: 38, prod: 14, est: 76, data: 97 },
   { nome: "Dia do Consumidor (15/03)", a3: 14, a2: 45, prod: 21, est: 83, data: 104 },
   { nome: "Páscoa (28/03)", a3: 27, a2: 58, prod: 34, est: 96, data: 117 },
+  {
+    nome: "Páscoa (28/03)",
+    a3: 61,
+    a2: 61,
+    prod: 61,
+    est: 117,
+    data: 117,
+    etiqueta: "teste religioso",
+    soProducao: true,
+  },
   { nome: "Dia das Mães (09/05)", a3: 70, a2: 98, prod: 77, est: 138, data: 159 },
   { nome: "Namorados (12/06)", a3: 101, a2: 132, prod: 108, est: 172, data: 193 },
   { nome: "Juninas + Copa Feminina (24/06)", a3: 113, a2: 144, prod: 120, est: 184, data: 205, fim: 236 },
@@ -109,6 +121,16 @@ export const LINHAS_TEMPO: LinhaTempo[] = [
   { nome: "Dia dos Pais (08/08)", a3: 158, a2: 189, prod: 165, est: 229, data: 250 },
   { nome: "Dia do Cliente (15/09)", a3: 196, a2: 226, prod: 203, est: 267, data: 288 },
   { nome: "Crianças (12/10) + Professor (15/10)", a3: 223, a2: 254, prod: 230, est: 294, data: 315 },
+  {
+    nome: "Nossa Senhora Aparecida (12/10)",
+    a3: 259,
+    a2: 259,
+    prod: 259,
+    est: 315,
+    data: 315,
+    etiqueta: "teste religioso",
+    soProducao: true,
+  },
   { nome: "Halloween (31/10)", a3: 242, a2: 273, prod: 249, est: 313, data: 334 },
   { nome: "Black Friday (26/11)", a3: 268, a2: 299, prod: 275, est: 339, data: 360 },
   { nome: "Natal (25/12)", a3: 298, a2: 328, prod: 305, est: 368, data: 389 },
@@ -122,6 +144,7 @@ export type DataLinha = {
   estoque: string;
   produtos: string;
   cuidados: string;
+  etiqueta?: string;
 };
 
 export const DATAS: DataLinha[] = [
@@ -170,6 +193,16 @@ export const DATAS: DataLinha[] = [
     estoque: "07/03/2027",
     produtos: "P30 coelho canelado de Páscoa; P02 par de coelhos canelados (catálogo). Cores pastel.",
     cuidados: "Conferir em qual máquina o P30 cabe (o catálogo indica a U1). P02: licença Deltaprints.",
+  },
+  {
+    data: "Páscoa",
+    quando: "28/03/2027",
+    anunciar: "Janela de teste. Não entra no catálogo fixo.",
+    producao: "Nas 6–8 semanas anteriores.",
+    estoque: "Ainda sem quantidade: o teste depende do fatiamento.",
+    produtos: "Crucifixo de parede fino em 2 cores, placa com frase cristã e kit de 10 chaveiros religiosos. Estimativas, ainda sem fatiamento.",
+    cuidados: "Só com licença comercial conferida de cada arquivo. Fatiar crucifixo e placa antes de fechar os números reais.",
+    etiqueta: "teste religioso",
   },
   {
     data: "Dia das Mães",
@@ -244,6 +277,16 @@ export const DATAS: DataLinha[] = [
     estoque: "21/09/2027",
     produtos: "P25 porta-lápis, P67 chaveiros com nome. Articulados: P75 Crystal Dragon (catálogo, Cinderwing3D).",
     cuidados: "P75 só com o Patreon comercial da Cinderwing3D ativo. Mesmo dia de N. Sra. Aparecida: ver oportunidades religiosas.",
+  },
+  {
+    data: "Nossa Senhora Aparecida",
+    quando: "12/10/2027",
+    anunciar: "Janela de teste. Não entra no catálogo fixo.",
+    producao: "Nas 6–8 semanas anteriores.",
+    estoque: "Ainda sem quantidade: o teste depende do fatiamento.",
+    produtos: "Crucifixo de parede fino em 2 cores, placa com frase cristã e kit de 10 chaveiros religiosos. Estimativas, ainda sem fatiamento.",
+    cuidados: "Só com licença comercial conferida de cada arquivo. Fatiar crucifixo e placa antes de fechar os números reais.",
+    etiqueta: "teste religioso",
   },
   {
     data: "Dia do Professor",
@@ -371,6 +414,26 @@ export const RANKING_TEMPOS_REAIS: RankingLinha[] = [
 
 export const RANKING_NOTA =
   "Valores da A1 Mini, com mesa cheia fatiada no Bambu Studio. O top 5 manteve a ordem do ranking estimado. O P68 subiu de R$ 35,11 para R$ 39,87/h na Shopee, porque couberam 4 kits por mesa na Mini, e não 3. Na A1, o 5º lugar é do P39 (cúpula), que não cabe na Mini.";
+
+export const TESTE_RELIGIOSO = {
+  aviso: "Mudança aguardando aprovação da Gabi.",
+  estimativa: "Os números desta seção são estimativas, ainda sem fatiamento.",
+  decisao:
+    "Decisão (Rafael, 27/12/2026): entrar no nicho religioso só como TESTE, dentro dos 30% das horas de máquina reservadas para datas (nos 50/50 das 6–8 semanas antes das datas fortes), nunca no catálogo fixo (70%). Nenhum candidato chega perto do P68 (~R$ 35/h) nem do P07 (R$ 13,58/h) na A1 Mini.",
+  skus: [
+    "Crucifixo de parede fino em 2 cores: R$ 6,68–10,35/h na Shopee (no Mercado Livre os de PLA aparecem de R$ 29 a R$ 52,90). Modelos na STLFLIX (assinatura com licença comercial a conferir por modelo).",
+    "Placa com frase cristã (ex.: \"Ore e Confie\"): ~R$ 9,95/h na Shopee (faixa R$ 6,03–13,88/h). Atende católicos e evangélicos.",
+    "Kit de 10 chaveiros religiosos para lembrancinha: R$ 2–7/h na Shopee. Demanda o ano todo (batizado, primeira comunhão, crisma).",
+  ],
+  fora: "Fora do teste: porta-terço, imagens de Nossa Senhora e mini santos (abaixo de R$ 5/h); presépio só no Natal (R$ 4,61–6,65/h).",
+  janelas:
+    "Janelas de teste no calendário 2027: Páscoa (28/03/2027) e Nossa Senhora Aparecida (12/10/2027). Produzir nas 6–8 semanas anteriores. Os dois marcos estão na linha do tempo e no calendário com a etiqueta \"teste religioso\".",
+  condicoes: [
+    "Só com licença comercial conferida de cada arquivo.",
+    "Fatiar crucifixo e placa no Impressão 3D antes para fechar os números reais.",
+    "Manter o kit de chaveiros como opção de baixo esforço.",
+  ],
+};
 
 export const FONTES = [
   "Datas: calendario-feriados.com (datas comemorativas e Páscoa 2027), velabrasil.com (Carnaval 2027), Prefeitura do Rio via n4news.com.br (calendário escolar 2027), gov.br/esporte (Copa do Mundo Feminina 2027)",
