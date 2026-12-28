@@ -14,8 +14,8 @@ import {
   NOTA_PERCENTUAIS,
   OPORTUNIDADES,
   RACIONAL,
-  RANKING_SEM_A1_MINI,
-  RANKING_SHOPEE_MINI,
+  RANKING_NOTA,
+  RANKING_TEMPOS_REAIS,
   REGRAS_PLANO,
   RESUMO_8_SEMANAS,
   SEMANAS,
@@ -326,63 +326,45 @@ export default function Plano2027App() {
           </ul>
         </Secao>
 
-        <Secao title="Ranking por lucro por hora de máquina">
-          <p>Shopee, A1 Mini, melhor cenário com preço dentro da faixa dos concorrentes.</p>
-          <ol className="space-y-3">
-            {RANKING_SHOPEE_MINI.map((item) => {
-              const produto = itemPorId(item.id);
-              return (
-                <li key={item.id} className="flex gap-3 rounded-xl border border-line bg-page p-3">
-                  <span className="w-5 shrink-0 pt-1 font-display text-base font-semibold text-ink">{item.posicao}</span>
-                  <a href={`/?produto=${item.id}`} className="flex min-w-0 flex-1 gap-3">
-                    {produto?.foto ? (
-                      <img src={produto.foto} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
-                    ) : (
-                      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-card text-[10px] text-muted">
-                        sem foto
-                      </span>
-                    )}
-                    <span className="min-w-0">
-                      <span className="block font-medium text-ink">
-                        {item.id} {item.nome}
-                      </span>
-                      <span className="mt-1 block text-sm">{item.cenario}</span>
-                      <span className="mt-1 block text-sm font-semibold text-ink">{item.reaisPorHora}</span>
-                    </span>
-                  </a>
-                </li>
-              );
-            })}
-          </ol>
-          {RANKING_SEM_A1_MINI.map((item) => {
-            const produto = itemPorId(item.id);
-            return (
-              <a
-                key={item.id}
-                href={`/?produto=${item.id}`}
-                className="flex gap-3 rounded-xl border border-line bg-page p-3"
-              >
-                {produto?.foto ? (
-                  <img src={produto.foto} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" />
-                ) : (
-                  <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-card text-[10px] text-muted">
-                    sem foto
-                  </span>
-                )}
-                <span className="min-w-0">
-                  <span className="block font-medium text-ink">
-                    {item.id} {item.nome}
-                  </span>
-                  <span className="mt-1 block text-sm">O CSV não tem cenário na A1 Mini.</span>
-                </span>
-              </a>
-            );
-          })}
+        <Secao title="Ranking por lucro por hora de máquina (tempos reais do fatiador)">
+          <div className="overflow-hidden rounded-xl border border-line">
+            <table className="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-line bg-page text-ink">
+                  <th className="px-2 py-2 font-medium">#</th>
+                  <th className="px-2 py-2 font-medium">Piloto</th>
+                  <th className="px-2 py-2 text-right font-medium">Shopee (R$/h)</th>
+                  <th className="px-2 py-2 text-right font-medium">Mercado Livre (R$/h)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {RANKING_TEMPOS_REAIS.map((item) => {
+                  const produto = itemPorId(item.id);
+                  return (
+                    <tr key={item.id} className="border-t border-line align-top">
+                      <td className="px-2 py-2 font-display font-semibold text-ink">{item.posicao}</td>
+                      <td className="px-2 py-2">
+                        <a href={`/?produto=${item.id}`} className="flex min-w-0 items-start gap-2 text-ink">
+                          {produto?.foto ? (
+                            <img src={produto.foto} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                          ) : (
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-page text-[9px] text-muted">
+                              sem foto
+                            </span>
+                          )}
+                          <span className="min-w-0 font-medium leading-snug">{item.piloto}</span>
+                        </a>
+                      </td>
+                      <td className="whitespace-nowrap px-2 py-2 text-right font-semibold text-ink">{item.shopee}</td>
+                      <td className="whitespace-nowrap px-2 py-2 text-right font-semibold text-ink">{item.mercadoLivre}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
           <p>
-            <Texto>{"Tempos de mesa cheia são estimativa, exceto P07 na A1 Mini; serão trocados pelos tempos fatiados."}</Texto>
-          </p>
-          <p>
-            <Texto>{"P03, P04 e P30 lideravam por margem por peça e caem para o fim porque prendem a máquina 4–5 h."}</Texto>
+            <Texto>{RANKING_NOTA}</Texto>
           </p>
         </Secao>
 

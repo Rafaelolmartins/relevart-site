@@ -356,31 +356,21 @@ export const CUIDADOS = [
 export type RankingLinha = {
   posicao: number;
   id: string;
-  nome: string;
-  cenario: string;
-  reaisPorHora: string;
+  piloto: string;
+  shopee: string;
+  mercadoLivre: string;
 };
 
-export const RANKING_SHOPEE_MINI: RankingLinha[] = [
-  { posicao: 1, id: "P68", nome: "Kit 2 plaquinhas pet com nome (2 cores)", cenario: "kit 2 plaquinhas pet", reaisPorHora: "R$ 35,11/h" },
-  { posicao: 2, id: "P07", nome: "Porta-copos celta", cenario: "porta-copos avulso, mesa cheia", reaisPorHora: "R$ 13,55/h" },
-  { posicao: 3, id: "P67", nome: "Kit 5 chaveiros com nome (2 cores)", cenario: "kit 5 chaveiros", reaisPorHora: "R$ 8,42/h" },
-  { posicao: 4, id: "P10", nome: "Porta-vela tealight canelado", cenario: "porta-vela avulso", reaisPorHora: "R$ 6,84/h" },
-  { posicao: 5, id: "P35", nome: "Vaso espiral", cenario: "vaso espiral avulso", reaisPorHora: "R$ 5,17/h" },
-  { posicao: 6, id: "P01", nome: "ORGANIO – Organizador de Mesa (95%)", cenario: "venda avulsa", reaisPorHora: "R$ 3,74/h" },
-  { posicao: 7, id: "P65", nome: "Kit 2 saboneteiras Japandi", cenario: "venda avulsa", reaisPorHora: "R$ 3,24/h" },
-  { posicao: 8, id: "P24", nome: "Bandeja de chaves Chocolate", cenario: "venda avulsa", reaisPorHora: "R$ 3,16/h" },
-  { posicao: 9, id: "P18", nome: "Porta-escovas e pasta canelado", cenario: "venda avulsa", reaisPorHora: "R$ 3,08/h" },
-  { posicao: 10, id: "P25", nome: "Porta-lápis TrypoBall (corpo + tampa)", cenario: "venda avulsa", reaisPorHora: "R$ 3,06/h" },
-  { posicao: 11, id: "P03", nome: "TechTwist Duo (celular + relógio)", cenario: "venda avulsa", reaisPorHora: "R$ 2,75/h" },
-  { posicao: 12, id: "P04", nome: "Sereno – vaso canelado com base (70%)", cenario: "venda avulsa", reaisPorHora: "R$ 2,63/h" },
-  { posicao: 13, id: "P23", nome: "Escultura low poly Pastor Alemão", cenario: "mesa cheia, venda em kit de 2", reaisPorHora: "R$ 2,45/h" },
+export const RANKING_TEMPOS_REAIS: RankingLinha[] = [
+  { posicao: 1, id: "P68", piloto: "P68 · Kit 2 plaquinhas pet (kit 2 a R$ 79,80)", shopee: "39,87", mercadoLivre: "37,55" },
+  { posicao: 2, id: "P07", piloto: "P07 · Porta-copos celta (avulso)", shopee: "13,58", mercadoLivre: "14,05" },
+  { posicao: 3, id: "P67", piloto: "P67 · Kit 5 chaveiros com nome (kit 2 a R$ 79,80)", shopee: "8,42", mercadoLivre: "7,86" },
+  { posicao: 4, id: "P10", piloto: "P10 · Porta-vela tealight (avulso)", shopee: "6,87", mercadoLivre: "7,13" },
+  { posicao: 5, id: "P35", piloto: "P35 · Vaso espiral (avulso)", shopee: "5,17", mercadoLivre: "5,44" },
 ];
 
-export const RANKING_SEM_A1_MINI = [
-  { id: "P30", nome: "Coelho canelado de Páscoa" },
-  { id: "P39", nome: "Luminária Bubble" },
-];
+export const RANKING_NOTA =
+  "Valores da A1 Mini, com mesa cheia fatiada no Bambu Studio. O top 5 manteve a ordem do ranking estimado. O P68 subiu de R$ 35,11 para R$ 39,87/h na Shopee, porque couberam 4 kits por mesa na Mini, e não 3. Na A1, o 5º lugar é do P39 (cúpula), que não cabe na Mini.";
 
 export const FONTES = [
   "Datas: calendario-feriados.com (datas comemorativas e Páscoa 2027), velabrasil.com (Carnaval 2027), Prefeitura do Rio via n4news.com.br (calendário escolar 2027), gov.br/esporte (Copa do Mundo Feminina 2027)",
